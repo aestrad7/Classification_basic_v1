@@ -23,3 +23,15 @@ Regla práctica: AutoML conviene cuando 1-6 están cubiertos y el baseline manua
 
 This exercise arises from the need to explain to a client what conditions a database must meet in order to be modeled in GCP autoML in a classification model.  It consists of 3 parts, the general exploration of the variables in shape conditions, the exploration in conditions of linear and / or non-linear correlation and the prediction with a classification model by LogisticRegression from sklearn. Although it is not my favorite classification technique, in this case it meets both the criteria of ease to explain to the client the business philosophy behind the process.
 
+
+## Comparación con modelos de árboles
+
+Script: `compare_models.py` (mismo preprocesado y split que el notebook: `StandardScaler`, `test_size=0.20`, `random_state=0`; 400 registros de test, 4 clases). Ejecutar: `nix develop . -c python compare_models.py`.
+
+| Modelo | Accuracy | Precision (macro) | Recall (macro) | F1 (macro) |
+|--------|----------|-------------------|----------------|------------|
+| LogisticRegression (notebook) | 0.9550 | 0.9548 | 0.9533 | 0.9539 |
+| RandomForest (300 árboles) | 0.8575 | 0.8531 | 0.8547 | 0.8536 |
+| GradientBoosting (defaults) | 0.9125 | 0.9124 | 0.9112 | 0.9116 |
+
+Hiperparámetros por defecto (sin tuning) y un solo split: la diferencia es indicativa, no concluyente. En este dataset la regresión logística supera a los árboles, lo que apoya la regla de la checklist: si un baseline simple ya rinde bien, AutoML probablemente no justifica su costo.
